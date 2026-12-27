@@ -1,29 +1,42 @@
 # Chess
 
-Joacă șah în browser împotriva motorului Stockfish 19 sau cu un prieten pe același dispozitiv. Interfața este în engleză.
+Play against Stockfish 19 in your browser or take turns with a friend on the same device.
 
-## Pornire pe Windows
+![Chess after 1. e4 e6, with the white knight on g1 selected and its three legal moves marked](docs/chess.png)
 
-Ai nevoie de Node.js cu npm. Proiectul a fost testat cu Node.js 24.
+## Quick start
 
-Deschide PowerShell în folderul `chess-game`, lângă acest README. La prima instalare rulează `npm.cmd ci`. Pentru a porni jocul rulează `npm.cmd run dev` și deschide adresa Local afișată în terminal. Oprește serverul cu Ctrl+C.
+Install Node.js and npm. The project has been tested with Node.js 24.
 
-## Cum joci
+From the `chess-game` directory, run the following commands.
 
-- **Computer** — alege White, Black sau Random și nivelul Easy, Medium, Hard sau Expert. Dacă joci cu negrele, tabla se întoarce și Stockfish mută primul.
-- **Local** — doi jucători mută pe rând pe aceeași tablă.
-- Apasă pe o piesă, apoi pe destinație. Punctele marchează mutările disponibile, iar cercurile marchează piesele pe care le poți captura. Apasă din nou pe piesa selectată pentru a renunța la selecție.
-- Ultima mutare este evidențiată pe ambele câmpuri. Roșul indică regele aflat în șah. Pionii jucătorului se promovează automat în damă.
-- **Board** schimbă culorile tablei fără a întrerupe partida. **New game**, schimbarea modului sau a culorii jucătorului încep o partidă nouă. Partida nu se salvează la reîncărcarea paginii.
+```sh
+npm ci
+npm run dev
+```
 
-## Dezvoltare
+Open the local URL printed by Vite. Press Ctrl+C in the terminal to stop the server.
 
-React și TypeScript gestionează interfața. Regulile sunt implementate cu chess.js. Stockfish rulează într-un Web Worker și folosește fișierele JS și WASM din `public/stockfish`.
+## How to play
 
-| Comandă | Rezultat |
+- **Computer** — Choose White, Black, or Random and set the difficulty to Easy, Medium, Hard, or Expert. If you play Black, the board flips and Stockfish moves first.
+- **Local** — Two players take turns on the same board. White moves first.
+- **Board** — Switch between Forest, Walnut, and Ocean without interrupting the game.
+
+Click or tap a piece to see its legal moves. Dots mark empty destinations and rings mark captures. Select a destination to move or select the same piece again to cancel. Pawns you move to the last rank automatically promote to queens.
+
+The board highlights both squares of the last move and marks a king in check in red. The status panel announces checkmate or a draw.
+
+**New game** resets the board. Changing the game mode or your color also starts a new game. Refreshing the page clears the current game.
+
+## Development
+
+The interface uses React and TypeScript. The `chess.js` library validates moves and detects game outcomes. Stockfish runs in a Web Worker using the JavaScript and WebAssembly files in `public/stockfish/`.
+
+| Command | Purpose |
 | --- | --- |
-| `npm.cmd run lint` | Verifică sursele cu ESLint |
-| `npm.cmd run build` | Verifică tipurile și generează aplicația în dist |
-| `npm.cmd run preview` | Servește local ultima versiune generată |
+| `npm run lint` | Check the source files with ESLint. |
+| `npm run build` | Run TypeScript checks and build the app into `dist/`. |
+| `npm run preview` | Serve the most recent production build locally. |
 
-Deschide jocul prin serverul local pentru ca browserul să poată încărca motorul de șah.
+Use the development or preview server so the browser can load the Stockfish worker and its WebAssembly module.
