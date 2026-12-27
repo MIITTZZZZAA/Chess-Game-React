@@ -1,0 +1,80 @@
+* { box-sizing:border-box }
+body {
+  margin:0; color:#f4f3ea; font:16px "Segoe UI",sans-serif;
+  background:radial-gradient(ellipse at 32% 32%,#213332,transparent 65%),#101617;
+  color-scheme:dark;
+}
+button,select { color:inherit; font:inherit; cursor:pointer; border:0; padding:0 }
+:focus-visible { outline:3px solid #ffc96e; outline-offset:3px }
+.app { min-height:100svh; display:grid; place-items:center; padding:22px }
+[data-theme] { --light:#ebe6cf; --dark:#60897c }
+[data-theme=Walnut] { --light:#f3dec0; --dark:#ab7755 }
+[data-theme=Ocean] { --light:#e0e9ed; --dark:#6283a1 }
+.game-layout {
+  display:grid; grid-template-columns:min(650px, max(440px, 100svh - 160px), 100vw - 420px) 310px;
+  align-items:center; gap:clamp(24px,4vw,60px);
+}
+.player { display:flex; align-items:center; gap:10px; height:54px }
+.player i { width:17px; height:17px; border-radius:50%; background:#fffbee; border:1px solid #ffffff85 }
+.player .b { background:#141719 }
+.player span { font-size:14px; color:#acbcba }
+.player b { margin-left:auto; font-size:13px; font-weight:600; color:#a0dcc0 }
+.player b:before { content:""; display:inline-block; width:7px; height:7px; margin:0 7px 2px; background:currentColor; border-radius:50% }
+.board {
+  display:grid; grid-template:repeat(8,1fr)/repeat(8,1fr); aspect-ratio:1;
+  container-type:inline-size; overflow:hidden; border-radius:9px;
+  box-shadow:0 4px #0a1011,0 16px 38px #0004;
+}
+.square { position:relative; display:grid; place-items:center; user-select:none; min-width:0; min-height:0 }
+.light { background:var(--light); color:var(--dark) }
+.dark { background:var(--dark); color:var(--light) }
+.square:focus-visible { outline-offset:-4px; outline-color:#bc671b }
+.square small { position:absolute; top:2%; left:5%; font-size:1.85cqw; font-weight:700; line-height:1.1 }
+.square .file { inset:auto 5% 3% auto }
+.square svg {
+  position:absolute; width:86%; fill:#23292d; stroke:#101619; stroke-width:1.8;
+  stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 2px 1px #0003);
+}
+.square .w { fill:#fffdf3; stroke:#252b2e }
+.detail { fill:none }
+.b .detail { stroke:#c2ccca; stroke-width:1.45 }
+.last { box-shadow:inset 0 0 0 100px #ffe45769 }
+.selected { background:#f0c279 }
+.check { background:radial-gradient(#ffab85,#de6250) }
+.dot,.capture { position:absolute; border-radius:50%; width:26%; aspect-ratio:1; background:#14282366 }
+.capture { background:none; width:94%; border:0.72cqw solid #a0432edb }
+aside {
+  background:#1d2729; border:1px solid #ffffff16; padding:26px;
+  border-radius:20px; box-shadow:0 18px 48px #0003;
+}
+h1,.reset,[role=status] { display:flex; align-items:center; gap:10px }
+h1 { margin:0; font: bold 32px Georgia,serif; letter-spacing:-1px }
+h1 img { width:39px }
+[role=status] { color:#a0dcc0; font-size:15px; margin:12px 0 22px; padding-bottom:19px; border-bottom:1px solid #ffffff1a }
+.alert { color:#ffb09c }
+h2 { font-size:14px; color:#c3cecd; font-weight:600; margin:17px 0 8px }
+.button-group { display:flex; padding:4px; background:#101819; border-radius:11px }
+.button-group button { background:none; flex:1; font-weight:600; font-size:14px; height:36px; border-radius:8px; color:#b5c3c0 }
+.button-group [aria-pressed=true] { background:#35574f; color:#e7fff5 }
+select { width:100%; background:#283436; border:1px solid #ffffff1a; padding:0 10px; height:43px; border-radius:9px }
+.themes { display:flex; align-items:center; gap:14px; margin:23px 4px 24px 0 }
+.themes h2 { margin:0 auto 0 0 }
+.themes button {
+  width:29px; height:29px; border-radius:50%;
+  background:conic-gradient(var(--light) 25%,var(--dark) 25% 50%,var(--light) 50% 75%,var(--dark) 75%);
+}
+.themes [aria-pressed=true] { box-shadow:0 0 0 3px #1d2729,0 0 0 5px #edc68b }
+.reset { width:100%; height:47px; justify-content:center; border-radius:10px; background:#edc68b; color:#201e1c; font-weight:700 }
+@media(hover:hover) {
+  button:hover,select:hover { filter:brightness(1.09) }
+  .button-group button:hover { color:white }
+}
+@media(max-width:850px) {
+  .app { padding:0 12px 18px }
+  .game-layout { width:min(100%,600px); grid-template-columns:100%; gap:8px }
+  .player { height:44px }
+  aside { padding:18px }
+  h1 { font-size:25px }
+  h1 img { width:30px }
+  [role=status] { margin:8px 0; padding-bottom:12px }
+}
